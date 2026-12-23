@@ -147,5 +147,5 @@ Verify backend is running and you’re in the correct directory
 
 ComplyPilot V1.0 – AI-Powered Compliance Co-Pilot 
 
-© 2025 Aniket Mehra & Yishu Bhaskar. All Rights Reserved.
+© 2026 Apoorv Bhargava.
 
