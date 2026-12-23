@@ -71,7 +71,7 @@ The dynamic Rule Engine allows compliance officers to customize the AI's logic b
 
 ### 🧱 Step 1: Clone & Navigate  
 ```bash
-git clone https://github.com/Anshulmehra001/ComplyPilot.git
+git clone https://github.com/apoorvbhargav/Comply-Pilot.git
 cd complypilot
 ```
 🐍 Step 2: Backend Setup (Terminal 1)
