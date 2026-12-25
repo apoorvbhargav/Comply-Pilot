@@ -5,23 +5,25 @@
 ## 🎯 1. Context & Vision
 
 - **Problem:** SME stockbrokers lack real-time surveillance and rely on manual processes—risking regulatory non-compliance.
-- **Solution:** ComplyPilot provides live monitoring, AI-guided compliance analysis, and centralized tools.
+- **Solution:** ComplyPilot is a demo (with sample data) offering trade monitoring, AI-guided compliance analysis, and centralized tools.
 
 ---
 
 ## 🛠️ 2. Key Features
 
-### 📊 Live Surveillance Dashboard
+### 📊 Surveillance Dashboard
 - Summary stat cards (e.g. total alerts, critical flags)
-- Interactive alerts table with dynamic status transitions: `Normal` → `Review` → `Flagged`
+- Alerts table where the status (`Normal`, `Review`, `Flagged`) can be changed manually
+- Starts with 5 sample trades
 
 ### 🤖 AI Co-Pilot
-- Single-click analysis using active compliance rules
-- Generates professional Markdown advice with clear next steps
+- Single-click analysis: Python checks the trade against the active rules
+- LLaMA 3 writes only the potential risk and recommended actions
 - Allows instant “Add to Watchlist” during review
 
 ### ⚙️ Rule Engine
-- Card-based interface to **view**, **activate**, or **deactivate** compliance rules
+- Card-based interface to **create**, **view**, **activate**, **deactivate**, or **delete** compliance rules
+- Rule changes apply to AI analysis, not to saved dashboard statuses
 - AI Co-Pilot always references the current, active rule-set
 
 ### 🔍 Client Watchlist
@@ -29,7 +31,7 @@
 - Central page listing all clients under special monitoring
 
 ### 🔔 Notifications
-- Informative toast popups for user actions: `Rule saved`, `Client watchlisted`, `Alert status changed`, etc.
+- Informative toast popups for user actions: `New rule created`, `Rule status changed`, `Client added to watchlist`, etc.
 
 ---
 
@@ -47,15 +49,15 @@
 
 Here is the main dashboard of ComplyPilot.
 
-![ComplyPilot Live Surveillance Dashboard](./docs/images/dashboard.png)
+![ComplyPilot Live Surveillance Dashboard](./complypilot/docs/images/dashboard.png)
 
 The AI Co-Pilot provides instant analysis and clear next steps.
 
-![AI Co-Pilot generating compliance advice](./docs/images/ai_copilot.png)
+![AI Co-Pilot generating compliance advice](./complypilot/docs/images/ai_copilot.png)
 
 The dynamic Rule Engine allows compliance officers to customize the AI's logic by activating or deactivating rules instantly.
 
-![ComplyPilot Rule Engine](./docs/images/rule_engine.png)
+![ComplyPilot Rule Engine](./complypilot/docs/images/rule_engine.png)
 
 ---
 
