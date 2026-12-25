@@ -111,15 +111,9 @@ npm
 .
 ```
 
-🧠 Step 4: Start AI & Initialize Mock Data (Terminal 3)
-Open LM Studio, select your LLaMA-3 model, and click Start Server
+🧠 Step 4: Start AI
 
-In a new terminal, run:
-```
-powershell
-Copy code
-Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/setup/init
-Close when setup completes successfully
+Open LM Studio, select your LLaMA-3 model, and click Start Server
 ```
 🔐 Step 5: Log In
 ```
