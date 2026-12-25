@@ -41,7 +41,10 @@ const DashboardPage = () => {
     try {
       const res = await api.post('/api/analyze', alert);
       setModalContent(res.data.advice);
-      setWatchlistReason(res.data.advice.split('\n')[1] || 'AI Recommended Review');
+      // Report mein se toote hue rules ke naam nikalo
+      const rulePart = res.data.advice.split('Severity Level')[0];
+      const names = [...rulePart.matchAll(/^- \*\*(.+?):\*\*/gm)].map(m => m[1]);
+      setWatchlistReason(names.length ? `Rule violated: ${names.join(', ')}` : 'Manual review (no rule violated)');
     } catch (err) {
       setModalContent("Failed to get AI analysis. Please ensure the LM Studio server is running.");
     }

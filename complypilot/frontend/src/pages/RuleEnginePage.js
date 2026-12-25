@@ -13,14 +13,17 @@ const RuleEnginePage = () => {
   const [currentRule, setCurrentRule] = useState(null);
   const [ruleName, setRuleName] = useState('');
   const [ruleDesc, setRuleDesc] = useState('');
+  const [ruleType, setRuleType] = useState('Trade Value');
+  const [threshold, setThreshold] = useState('');
   const { api } = useAuth();
   const { showToast } = useToast();
 
-  const handleOpenModal = (rule = null) => { setCurrentRule(rule); setRuleName(rule ? rule.name : ''); setRuleDesc(rule ? rule.description : ''); setIsModalOpen(true); };
+  const handleOpenModal = (rule = null) => { setCurrentRule(rule); setRuleName(rule ? rule.name : ''); setRuleDesc(rule ? rule.description : ''); setRuleType(rule?.rule_type || 'Trade Value'); setThreshold(rule?.threshold ?? ''); setIsModalOpen(true); };
   const handleCloseModal = () => { setIsModalOpen(false); setCurrentRule(null); setRuleName(''); setRuleDesc(''); };
 
   const handleSaveRule = async () => {
-    const ruleData = { name: ruleName, description: ruleDesc };
+    if (!ruleName || !(Number(threshold) > 0)) { showToast('Name aur threshold bharo', 'error'); return; }
+    const ruleData = { name: ruleName, description: ruleDesc, rule_type: ruleType, threshold: Number(threshold) };
     try {
       if (currentRule) { await api.put(`/api/rules/${currentRule.id}`, ruleData); showToast('Rule updated', 'success'); }
       else { await api.post('/api/rules', ruleData); showToast('New rule created', 'success'); }
@@ -57,7 +60,7 @@ const RuleEnginePage = () => {
               <CardContent>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between' }}><Typography variant="h6">{rule.name}</Typography><Chip label={rule.rule_type} size="small" /></Box>
                 <Typography sx={{ color: '#A0AEC0', mt: 1 }}>{rule.description}</Typography>
-                <Box sx={{ mt: 2 }}><Typography>Threshold: <Typography component="span" sx={{ fontWeight: 'bold' }}>{rule.threshold.toLocaleString('en-IN')}</Typography></Typography></Box>
+                <Box sx={{ mt: 2 }}><Typography>Threshold: <Typography component="span" sx={{ fontWeight: 'bold' }}>{rule.threshold?.toLocaleString('en-IN') ?? 'Not set'}</Typography></Typography></Box>
               </CardContent>
               <CardActions sx={{ justifyContent: 'space-between', p: 2, bgcolor: 'rgba(0,0,0,0.2)' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center' }}><Typography>Active</Typography><Switch checked={rule.is_active} onChange={() => handleToggleActive(rule)} /></Box>
@@ -72,6 +75,12 @@ const RuleEnginePage = () => {
           <Typography variant="h6">{currentRule ? 'Edit Rule' : 'Add New Rule'}</Typography>
           <TextField label="Rule Name" fullWidth margin="normal" value={ruleName} onChange={(e) => setRuleName(e.target.value)} />
           <TextField label="Description" fullWidth margin="normal" multiline rows={3} value={ruleDesc} onChange={(e) => setRuleDesc(e.target.value)} />
+          <TextField select SelectProps={{ native: true }} label="Rule Type" fullWidth margin="normal" value={ruleType} onChange={(e) => setRuleType(e.target.value)}>
+            <option value="Trade Value">Trade Value</option>
+            <option value="Trade Volume">Trade Volume</option>
+            <option value="Penny Stock Value">Penny Stock Value</option>
+          </TextField>
+          <TextField label="Threshold" type="number" fullWidth margin="normal" value={threshold} onChange={(e) => setThreshold(e.target.value)} />
           <Box sx={{ mt: 2, display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
             <Button onClick={handleCloseModal}>Cancel</Button><Button variant="contained" onClick={handleSaveRule}>Save</Button>
           </Box>
