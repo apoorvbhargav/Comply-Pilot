@@ -20,7 +20,7 @@
 
 ### ⚙️ Rule Engine
 - Add, activate/deactivate and delete rules
-- Supported types: Trade Value, Trade Volume, Penny Stock Value
+- Supported types: Trade Value, Trade Volume (penny stocks only), Penny Stock Value
 - Analysis always uses the currently active rules
 
 ### 🔍 Client Watchlist
@@ -96,7 +96,7 @@ After completing the setup once, double-click `start.bat` in the `complypilot` f
 
 ## ⚠️ 5. Current Limitations
 - Trade data is sample data, and penny stocks are a fixed list (SUZLON, YESBANK, IDEA)
-- Editing a rule does not change the status of existing trades
+- Rules cannot be edited from the UI, and rule changes do not update the status of existing trades
 - Reports are placeholders and cannot be downloaded yet
 - Settings preferences are not saved
 - Demo credentials and a hard-coded secret key: not for production use
