@@ -135,6 +135,9 @@ Password: password
 
 **Login:** `admin@complypilot.com` / `password`
 
+---
+
+
 🛠️ 5. Troubleshooting Tips
 uvicorn not recognized:
 Ensure the virtual environment is activated and rerun pip install -r requirements.txt
