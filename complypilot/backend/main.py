@@ -191,48 +191,45 @@ def update_alert_status(trade_id: int, status_data: dict, db: Session = Depends(
 
 @app.post("/api/analyze")
 def analyze_trade(trade: dict, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    active_rules = db.query(Rule).filter(Rule.is_active == True).all()
-    knowledge = "\n".join([f"- **{r.name}**: {r.description} (Threshold: ₹{r.threshold:,.0f})" for r in active_rules])
+    value = trade.get('value') or 0
+    volume = trade.get('volume') or 0
+    symbol = str(trade.get('symbol', ''))
+    # In sample stocks ko penny stock maana gaya hai
+    is_penny = symbol.split(' ')[0] in ["SUZLON", "YESBANK", "IDEA"]
 
-    prompt_template = f"""
-As an expert compliance AI named ComplyPilot, your analysis must be professional, direct, and in clean Markdown.
-Base your analysis *exclusively* on the active rules provided. Do not invent information.
+    # Step 1: Python khud check karta hai ki kaun sa rule tuta (AI nahi)
+    violations = []
+    for r in db.query(Rule).filter(Rule.is_active == True).all():
+        if r.threshold is None:
+            continue
+        if r.rule_type == "Trade Value" and value > r.threshold:
+            violations.append((1, "CRITICAL", r.name, f"Trade value ₹{value:,.0f} is above the limit of ₹{r.threshold:,.0f}."))
+        elif r.rule_type == "Penny Stock Value" and is_penny and value > r.threshold:
+            violations.append((2, "HIGH", r.name, f"Penny stock trade of ₹{value:,.0f} is above the limit of ₹{r.threshold:,.0f}."))
+        elif r.rule_type == "Trade Volume" and is_penny and volume > r.threshold:
+            violations.append((3, "MODERATE", r.name, f"Volume of {volume:,.0f} shares is above the limit of {r.threshold:,.0f}."))
 
-### Active Rules Context:
-{knowledge}
+    if not violations:
+        return {"advice": "### Analysis Report\n\nNo specific rule violations detected. No action needed."}
 
-### Trade Alert Details:
-- **Client ID:** {trade.get('client_id')}
-- **PAN:** {trade.get('pan')}
-- **Symbol:** {trade.get('symbol')}
-- **Trade Value:** ₹{trade.get('value'):,.0f}
-- **Trade Volume:** {trade.get('volume'):,.0f}
+    violations.sort()
+    severity = violations[0][1]
+    broken = "\n".join([f"- **{name}:** {reason}" for _, _, name, reason in violations])
+    report = f"### Analysis Report\n\n#### 1. Violated Rules\n{broken}\n\n#### 2. Severity Level: {severity}\n\n"
 
----
-### **Analysis Report**
+    # Step 2: AI sirf risk aur actions likhta hai
+    prompt = f"""You are a compliance assistant. A trade in {symbol} broke these rules:
+{broken}
+Write in clean Markdown only two sections: "#### 3. Potential Risk" (one sentence) and
+"#### 4. Recommended Actions" (three short numbered steps). Do not repeat or change any numbers."""
 
-#### **1. Violated Rule Identification**
-*   **Rule Name:** (State the full name of the single most critical rule that was violated. If none, state "No specific rule violations detected.")
-*   **Reason for Flag:** (Explain in one sentence *why* the trade violated this rule, referencing the trade's value/volume and the rule's threshold.)
-
-#### **2. Risk Assessment**
-*   **Severity Level:** (Assign a severity: **CRITICAL**, **HIGH**, or **MODERATE**. Base this on the rule type, e.g., High Value is Critical.)
-*   **Potential Risk:** (Describe the compliance risk in one sentence, e.g., "Potential for market manipulation or laundering of funds.")
-
-#### **3. Recommended Actions**
-1.  (Provide the first clear, immediate, actionable step.)
-2.  (Provide a second, follow-up action.)
-3.  (Provide a third, documentation-related action.)
-"""
-
-    api_payload = {"messages": [{"role": "user", "content": prompt_template}], "temperature": 0.2, "max_tokens": 500}
+    api_payload = {"messages": [{"role": "user", "content": prompt}], "temperature": 0.2, "max_tokens": 300}
     try:
         res = requests.post("http://localhost:1234/v1/chat/completions", json=api_payload)
         res.raise_for_status()
-        return {"advice": res.json()['choices'][0]['message']['content'].strip()}
+        return {"advice": report + res.json()['choices'][0]['message']['content'].strip()}
     except Exception as e:
-        return {
-            "advice": f"### Error\nCould not connect to the local AI model. Please ensure LM Studio is running.\n\n**Details:**\n`{str(e)}`"}
+        return {"advice": report + f"AI model se connect nahi hua. LM Studio ka server on karo.\n\n`{e}`"}
 
 
 @app.get("/api/rules")
@@ -242,7 +239,8 @@ def get_rules(db: Session = Depends(get_db), current_user: User = Depends(get_cu
 
 @app.post("/api/rules")
 def create_rule(rule_data: dict, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
-    new_rule = Rule(name=rule_data['name'], description=rule_data['description']);
+    new_rule = Rule(name=rule_data['name'], description=rule_data['description'],
+                    rule_type=rule_data['rule_type'], threshold=float(rule_data['threshold']));
     db.add(new_rule);
     db.commit();
     return new_rule
