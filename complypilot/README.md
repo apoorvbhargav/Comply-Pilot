@@ -13,7 +13,7 @@
 
 ### 📊 Live Surveillance Dashboard  
 - Summary stat cards (e.g. total alerts, critical flags)  
-- Interactive alerts table with dynamic status transitions: `Open` → `In Review` → `Closed`
+- Interactive alerts table with dynamic status transitions: `Normal` → `Review` → `Flagged`
 
 ### 🤖 AI Co-Pilot  
 - Single-click analysis using active compliance rules  
@@ -38,7 +38,7 @@
 
 | **Component**       | **Technology**                                     |
 |---------------------|-----------------------------------------------------|
-| Backend API         | Python 3.10+, FastAPI, SQLAlchemy, Alembic         |
+| Backend API         | Python 3.10+, FastAPI, SQLAlchemy                  |
 | Database            | SQLite                                              |
 | Frontend            | React.js, Material-UI (MUI)                         |
 | AI Layer            | LLaMA 3 (via LM Studio, local model inference)      |
@@ -90,7 +90,6 @@ source venv/bin/activate
 ```
 ```
 pip install -r requirements.txt
-alembic upgrade head
 uvicorn main:app --reload
 ```
 🌐 Step 3: Frontend Setup (Terminal 2)
