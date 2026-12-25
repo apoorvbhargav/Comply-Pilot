@@ -85,6 +85,8 @@ npm install
 npm start
 ```
 
+The app opens at http://localhost:3000. Keep the backend terminal running, as the frontend gets its data from it.
+
 ### Step 4: Start the AI
 Open LM Studio, load the LLaMA 3 model and start the local server (port `1234`).
 
