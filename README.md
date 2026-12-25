@@ -75,6 +75,9 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
+On first run, the database is created automatically with sample trades, rules and a demo user.  
+The API runs at http://localhost:8000 (API docs: http://localhost:8000/docs).
+
 ### Step 3: Frontend (Terminal 2, from the `complypilot` folder)
 ```bash
 cd frontend
@@ -97,8 +100,11 @@ After completing the setup once, double-click `start.bat` in the `complypilot` f
 ## ⚠️ 5. Current Limitations
 - Trade data is sample data, and penny stocks are a fixed list (SUZLON, YESBANK, IDEA)
 - Rules cannot be edited from the UI, and rule changes do not update the status of existing trades
+- The "Frequency" rule is listed (inactive) but its logic is not implemented
+- Dashboard status and AI Co-Pilot severity are calculated separately, so they may differ
+- Watchlist entries cannot be removed, and the same client can be added twice
 - Reports are placeholders and cannot be downloaded yet
-- Settings preferences are not saved
+- Settings preferences are not saved, and email notifications are not implemented
 - Demo credentials and a hard-coded secret key: not for production use
 
 ## 🧯 6. Troubleshooting
