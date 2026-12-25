@@ -112,9 +112,10 @@ npm
 ```
 
 🧠 Step 4: Start AI
-
+```
 Open LM Studio, select your LLaMA-3 model, and click Start Server
 ```
+
 🔐 Step 5: Log In
 ```
 Visit: http://localhost:3000
@@ -123,18 +124,28 @@ Email: admin@complypilot.com
 
 Password: password
 ```
+
+### ⚡ Run it again (Windows)
+
+> Complete the setup steps above once before using this.
+
+1. Double-click `start.bat` in the `complypilot` folder. Keep both windows open.
+2. In LM Studio, load the model and click **Start Server** (needed for AI analysis).
+3. Open http://localhost:3000 if it doesn't open by itself.
+
+**Login:** `admin@complypilot.com` / `password`
+
 🛠️ 5. Troubleshooting Tips
 uvicorn not recognized:
 Ensure the virtual environment is activated and rerun pip install -r requirements.txt
 
 sqlite3.OperationalError: no such table: users:
-Delete complypilot.db, rerun alembic upgrade head, and restart the backend
+Delete complypilot.db, restart the backend
 
 Frontend: “module not found” errors:
 Stop npm start, rerun npm install, then restart
 
 /api/setup/init returns “Not Found”:
-Verify backend is running and you’re in the correct directory
 
 ---
 
