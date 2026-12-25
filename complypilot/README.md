@@ -1,14 +1,14 @@
-#🚀 ComplyPilot V1.0 – AI-Powered Compliance Co-Pilot
+# 🚀 ComplyPilot V1.0 – AI-Powered Compliance Co-Pilot
 
 Compliance-as-a-Service (CaaS) for Indian SME Stockbrokers
 
-##🎯 1. Context & Vision
+## 🎯 1. Context & Vision
 Problem: SME stockbrokers lack real-time surveillance and rely on manual processes—risking regulatory non-compliance.
 Solution: ComplyPilot provides live monitoring, AI-guided compliance analysis, and centralized tools.
 
 ---
 
-##🛠️ 2. Key Features
+## 🛠️ 2. Key Features
 📊 Live Surveillance Dashboard
 Summary stat cards (e.g. total alerts, critical flags)
 Interactive alerts table with dynamic status transitions: Normal → Review → Flagged
@@ -28,7 +28,7 @@ Rule saved, Client watchlisted, Alert status changed, etc.
 
 ---
 
-##💻 3. Tech Stack Overview
+## 💻 3. Tech Stack Overview
 Component	Technology
 Backend API	Python 3.10+, FastAPI, SQLAlchemy
 Database	SQLite
@@ -51,7 +51,7 @@ alt text
 
 ---
 
-##🚀 4. Quick Start Guide (Windows)
+## 🚀 4. Quick Start Guide (Windows)
 ✅ Prerequisites
 Python 3.12
 Node.js v18+
@@ -83,7 +83,7 @@ Password: password
 
 ---
 
-##🛠️ 5. Troubleshooting
+## 🛠️ 5. Troubleshooting
 uvicorn not found: repeat the two commands in Step 2.
 “no such table: users”: stop the backend, delete complypilot.db and start it again. This also erases added rules and watchlist entries.
 “module not found” in frontend: run npm install again, then restart.
