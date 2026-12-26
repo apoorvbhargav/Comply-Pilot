@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useApi } from '../hooks/useApi';
 
-const modalStyle = { position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: { xs: '90%', md: 500 }, bgcolor: '#2D3748', color: '#F7FAFC', border: '2px solid #000', boxShadow: 24, p: 4, '& .MuiTextField-root': { '& .MuiInputBase-root': { color: '#F7FAFC' }, '& .MuiOutlinedInput-notchedOutline': { borderColor: '#4A5568' }, '& .MuiFormLabel-root': { color: '#A0AEC0' } } };
+const modalStyle = {  colorScheme: 'dark', '& select:not([multiple]) option': { backgroundColor: '#2D3748', color: '#F7FAFC' }, position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: { xs: '90%', md: 500 }, bgcolor: '#2D3748', color: '#F7FAFC', border: '2px solid #000', boxShadow: 24, p: 4, '& .MuiTextField-root': { '& .MuiInputBase-root': { color: '#F7FAFC' }, '& .MuiOutlinedInput-notchedOutline': { borderColor: '#4A5568' }, '& .MuiFormLabel-root': { color: '#A0AEC0' } } };
 
 const RuleEnginePage = () => {
   const { data: rules, isLoading, fetchData: fetchRules } = useApi('/api/rules');
